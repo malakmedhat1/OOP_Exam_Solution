@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace OOP_Exam.Answers
 {
-    internal class Answer : ICloneable
+    internal class Answer : ICloneable, IComparable<Answer>
     {
         #region Properties
         public int AnswerId { get; set; }
@@ -29,6 +29,11 @@ namespace OOP_Exam.Answers
             return new Answer(AnswerId, AnswerText ?? "");
         }
 
+        public int CompareTo(Answer? other)
+        {
+            if (other == null) return 1;
+            return AnswerId.CompareTo(other.AnswerId);
+        }
         public override string ToString()
         {
             return $"{AnswerId}. {AnswerText}";
