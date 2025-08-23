@@ -8,10 +8,13 @@ namespace OOP_Exam.Subjects
 {
     internal class Subject : IComparable<Subject>, ICloneable
     {
+        #region Properties
         public int SubjectId { get; set; }
         public string? SubjectName { get; set; }
         public Exam.Exam? ExamOfTheSubject { get; set; }
+        #endregion
 
+        #region Constructors
         public Subject() { }
 
         public Subject(int subjectId, string subjectName)
@@ -19,7 +22,9 @@ namespace OOP_Exam.Subjects
             SubjectId = subjectId;
             SubjectName = subjectName;
         }
+        #endregion
 
+        #region Methods
         public void CreateExam(Exam.Exam exam)
         {
             ExamOfTheSubject = exam;
@@ -34,9 +39,7 @@ namespace OOP_Exam.Subjects
                 ExamOfTheSubject.ShowResults();
             }
             else
-            {
                 Console.WriteLine("No exam has been created for this subject.");
-            }
         }
 
         public object Clone()
@@ -56,6 +59,7 @@ namespace OOP_Exam.Subjects
         public override string ToString()
         {
             return $"Subject ID: {SubjectId}, Name: {SubjectName}";
-        }
+        } 
+        #endregion
     }
 }

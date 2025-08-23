@@ -12,11 +12,24 @@ namespace OOP_Exam.Exam
         private int[] userAnswers;
         private float totalScore;
 
-        public FinalExam() : base() { }
+        public FinalExam() : base()
+        {
+            userAnswers = new int[0];
+        }
 
-        public FinalExam(TimeOnly timeOfTheExam, int numberOfQuestions) : base(timeOfTheExam, numberOfQuestions)
+        public FinalExam(string timeOfTheExam, int numberOfQuestions) : base(timeOfTheExam, numberOfQuestions)
         {
             userAnswers = new int[numberOfQuestions];
+        }
+
+        // Method to initialize arrays when NumberOfQuestions is set
+        public void InitializeArrays()
+        {
+            if (NumberOfQuestions > 0)
+            {
+                InitializeQuestions();
+                userAnswers = new int[NumberOfQuestions];
+            }
         }
 
         public override void ShowExam()

@@ -10,7 +10,7 @@ namespace OOP_Exam.Exam
     internal abstract class Exam : IComparable<Exam>, ICloneable
     {
         #region Properties
-        public TimeOnly TimeOfTheExam { get; set; }
+        public string TimeOfTheExam { get; set; }
         public int NumberOfQuestions { get; set; }
         public Question[] Questions { get; set; }
         #endregion
@@ -21,7 +21,7 @@ namespace OOP_Exam.Exam
             Questions = new Question[0];
         }
 
-        public Exam(TimeOnly timeOfTheExam, int numberOfQuestions) : this()
+        public Exam(string timeOfTheExam, int numberOfQuestions) : this()
         {
             TimeOfTheExam = timeOfTheExam;
             NumberOfQuestions = numberOfQuestions;
@@ -30,6 +30,14 @@ namespace OOP_Exam.Exam
         #endregion
 
         #region Methods
+
+        public void InitializeQuestions()
+        {
+            if (NumberOfQuestions > 0)
+            {
+                Questions = new Question[NumberOfQuestions];
+            }
+        }
         public abstract void ShowExam();
         public abstract void ShowResults();
 

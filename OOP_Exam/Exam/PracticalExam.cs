@@ -9,14 +9,25 @@ namespace OOP_Exam.Exam
 {
     internal class PracticalExam : Exam
     {
+        #region Constructors
         public PracticalExam() : base() { }
 
-        public PracticalExam(TimeOnly timeOfTheExam, int numberOfQuestions) : base(timeOfTheExam, numberOfQuestions) { }
+        public PracticalExam(string timeOfTheExam, int numberOfQuestions) : base(timeOfTheExam, numberOfQuestions) { }
+        #endregion
+
+        #region Methods
+        public void InitializeArrays()
+        {
+            if (NumberOfQuestions > 0)
+            {
+                InitializeQuestions();
+            }
+        }
 
         public override void ShowExam()
         {
             Console.WriteLine("\n=== PRACTICAL EXAM ===");
-            Console.WriteLine($"Exam Time: {TimeOfTheExam}");
+            Console.WriteLine($"Exam Time: {TimeOfTheExam}min");
             Console.WriteLine($"Number of Questions: {NumberOfQuestions}");
 
             for (int i = 0; i < Questions.Length && Questions[i] != null; i++)
@@ -25,11 +36,7 @@ namespace OOP_Exam.Exam
                 Console.Write("Enter your answer: ");
 
                 if (int.TryParse(Console.ReadLine(), out int answer))
-                {
-                    // For practical exam, we don't need to store answers
-                    // Just acknowledge the input
                     Console.WriteLine($"Answer recorded: {answer}");
-                }
             }
         }
 
@@ -42,7 +49,8 @@ namespace OOP_Exam.Exam
                 Console.WriteLine($"\nQuestion {i + 1}: {Questions[i].Body_of_the_question}");
                 Console.WriteLine($"Correct Answer: {Questions[i].AnswerList[Questions[i].RightAnswerIndex].AnswerText}");
             }
-        }
+        } 
+        #endregion
     }
 }
 
