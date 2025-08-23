@@ -9,7 +9,7 @@ namespace OOP_Exam.Questions
 {
     namespace OOP_Exam.Questions
     {
-        internal abstract class Question : IComparable<Question>, ICloneable
+        internal abstract class Question :ICloneable
         {
             #region Properties
             public string? Header_of_the_question { get; set; }
@@ -49,11 +49,6 @@ namespace OOP_Exam.Questions
                 return cloned;
             }
 
-            public int CompareTo(Question? other)
-            {
-                if (other == null) return 1;
-                return Mark.CompareTo(other.Mark);
-            }
 
             public override string ToString()
             {

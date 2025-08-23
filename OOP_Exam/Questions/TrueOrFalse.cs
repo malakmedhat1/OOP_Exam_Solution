@@ -10,6 +10,7 @@ namespace OOP_Exam.Questions
 {
     internal class TrueOrFalse : Question
     {
+        #region Constructors
         public TrueOrFalse() : base()
         {
             AnswerList[0] = new Answer(1, "True");
@@ -23,7 +24,9 @@ namespace OOP_Exam.Questions
             Mark = mark;
             RightAnswerIndex = correctAnswer ? 0 : 1;
         }
+        #endregion
 
+        #region Methods
         public override void DisplayQuestion()
         {
             Console.WriteLine($"\n{Header_of_the_question}");
@@ -46,6 +49,7 @@ namespace OOP_Exam.Questions
             cloned.Mark = Mark;
             cloned.RightAnswerIndex = RightAnswerIndex;
             return cloned;
-        }
+        } 
+        #endregion
     }
 }

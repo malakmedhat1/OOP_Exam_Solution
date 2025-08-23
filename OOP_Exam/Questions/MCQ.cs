@@ -13,9 +13,10 @@ namespace OOP_Exam.Questions
         #region Constructors
         public MCQ() : base() { }
 
-        public MCQ(string header, string body, float mark) : base(header, body, mark) { } 
+        public MCQ(string header, string body, float mark) : base(header, body, mark) { }
         #endregion
 
+        #region Methods
         public override void DisplayQuestion()
         {
             Console.WriteLine($"\n{Header_of_the_question}");
@@ -44,6 +45,7 @@ namespace OOP_Exam.Questions
             }
             cloned.RightAnswerIndex = RightAnswerIndex;
             return cloned;
-        }
+        } 
+        #endregion
     }
 }

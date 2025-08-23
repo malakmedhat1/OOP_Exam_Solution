@@ -38,6 +38,7 @@ namespace OOP_Exam.Exam
                 Questions = new Question[NumberOfQuestions];
             }
         }
+
         public abstract void ShowExam();
         public abstract void ShowResults();
 

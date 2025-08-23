@@ -9,9 +9,12 @@ namespace OOP_Exam.Exam
 {
     internal class FinalExam : Exam
     {
+        #region Properties
         private int[] userAnswers;
         private float totalScore;
+        #endregion
 
+        #region Constructors
         public FinalExam() : base()
         {
             userAnswers = new int[0];
@@ -22,7 +25,10 @@ namespace OOP_Exam.Exam
             userAnswers = new int[numberOfQuestions];
         }
 
-        // Method to initialize arrays when NumberOfQuestions is set
+        #endregion
+
+        #region Methods
+
         public void InitializeArrays()
         {
             if (NumberOfQuestions > 0)
@@ -99,6 +105,7 @@ namespace OOP_Exam.Exam
             Array.Copy(userAnswers, cloned.userAnswers, userAnswers.Length);
             cloned.totalScore = totalScore;
             return cloned;
-        }
+        } 
+        #endregion
     }
 }
